@@ -1,7 +1,15 @@
 package main
 
-import "fmt"
+import (
+    "fmt"
+    "net/http"
+)
 
 func main() {
-    fmt.Println("Hello From openshift")
+    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+        fmt.Fprintf(w, "Hello From OpenShift!")
+    })
+
+    fmt.Println("Server running on port 8080")
+    http.ListenAndServe(":8080", nil)
 }
