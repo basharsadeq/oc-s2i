@@ -10,6 +10,6 @@ func main() {
         fmt.Fprintf(w, "Hello From OpenShift!")
     })
 
-    fmt.Println("Server running on port 8080")
+    fmt.Println("Server on 8080")
     http.ListenAndServe(":8080", nil)
 }
